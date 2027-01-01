@@ -18,8 +18,8 @@ export const PROJECT_SHOWCASE: ProjectShowcaseListItem[] = [
     href: "/projects",
     tags: ["Next.js", "Zustand", "Node.js", "Blockchain"],
     image: {
-      LIGHT: "/images/projects/nearblocks1.png",
-      DARK: "/images/projects/nearblocks2.png",
+      LIGHT: "/images/projects/nearblocks1.webp",
+      DARK: "/images/projects/nearblocks2.webp",
     },
   },
   {
@@ -38,8 +38,8 @@ export const PROJECT_SHOWCASE: ProjectShowcaseListItem[] = [
     href: "/projects",
     tags: ["React Native", "TypeScript", "Node.js", "EV Charging"],
     image: {
-      LIGHT: "/images/projects/project-voltron.png",
-      DARK: "/images/projects/project-voltron.png",
+      LIGHT: "/images/projects/project-voltron.webp",
+      DARK: "/images/projects/project-voltron.webp",
     },
   },
 ];
@@ -66,7 +66,7 @@ export const PROJECTS_CARD: ProjectCardProps[] = [
       "/images/projects/hrnexus-2.jpg",
     ],
     description:
-      "Company project: an employee app for clocking in and out, applying for leave, sending out-of-office requests and submitting weekly timesheets. Includes approval tracking, notifications, support for multiple organisations and biometric app lock.",
+      "Freelance project: an employee app for clocking in and out, applying for leave, sending out-of-office requests and submitting weekly timesheets. Includes approval tracking, notifications, support for multiple organisations and biometric app lock.",
     liveWebsiteHref: "https://hrnexus.com.au/",
     playStoreHref:
       "https://play.google.com/store/apps/details?id=com.appliq.hrnexus",
@@ -79,7 +79,7 @@ export const PROJECTS_CARD: ProjectCardProps[] = [
       "/images/projects/carenexus-2.jpg",
     ],
     description:
-      "Company project: an employee app for care teams to view rosters, clock in and out of shifts with a location check, log activities and travel during a shift, set availability and apply for leave.",
+      "Freelance project: an employee app for care teams to view rosters, clock in and out of shifts with a location check, log activities and travel during a shift, set availability and apply for leave.",
     playStoreHref:
       "https://play.google.com/store/apps/details?id=com.appliq.carenexus",
   },
@@ -114,8 +114,8 @@ export const PROJECTS_CARD: ProjectCardProps[] = [
     name: "Near Blocks",
     favicon: "/images/projects/logos/project.svg",
     imageUrl: [
-      "/images/projects/nearblocks1.png",
-      "/images/projects/nearblocks2.png",
+      "/images/projects/nearblocks1.webp",
+      "/images/projects/nearblocks2.webp",
     ],
     description:
       "Company project at Dot In Technologies: developed the frontend of a blockchain explorer application, NearBlocks, utilizing the latest Next.js App Router for optimized performance and modern features. Implemented state management using Zustand, ensuring efficient and responsive data handling across the application. Collaborated closely with backend developers, who utilized Node.js for building robust APIs, to deliver seamless user experiences and real-time blockchain data visualization.",
@@ -124,33 +124,10 @@ export const PROJECTS_CARD: ProjectCardProps[] = [
   {
     name: "Voltron",
     favicon: "/images/projects/logos/project.svg",
-    imageUrl: [
-      "/images/projects/project-voltron.png",
-      "/images/projects/project-voltron.png",
-    ],
+    imageUrl: ["/images/projects/project-voltron.webp"],
     description:
-      "Developed and maintained the frontend of the Voltron EV Charging mobile app using React Native and TypeScript, enabling users across Indonesia to easily locate and control EV charging stations. Implemented key features such as real-time charging session tracking, payments, and dynamic station search to improve user experience and engagement. Collaborated with backend (Node.js) team to consume APIs and ensure smooth user interactions.",
+      "Company project at FI-ES Systems: developed and maintained the frontend of the Voltron EV Charging mobile app using React Native and TypeScript, enabling users across Indonesia to easily locate and control EV charging stations. Implemented key features such as real-time charging session tracking, payments, and dynamic station search to improve user experience and engagement. Collaborated with backend (Node.js) team to consume APIs and ensure smooth user interactions.",
     playStoreHref:
       "https://play.google.com/store/apps/details?id=id.voltron&pcampaignid=web_share",
-  },
-  {
-    name: "FIES Prize Checker App",
-    favicon: "/images/projects/logos/project.svg",
-    imageUrl: [
-      "/images/projects/prize-chker.jpg",
-      "/images/projects/prize-chker.jpg",
-    ],
-    description:
-      "Developed a retail barcode price checker app using React Native, enabling instant product price lookup in supermarkets. Integrated barcode scanning and consumed company-provided REST APIs for real-time pricing data. Optimized UI and performance for continuous in-store usage in high-traffic retail environments.",
-  },
-  {
-    name: "Lucky Draw",
-    favicon: "/images/projects/logos/project.svg",
-    imageUrl: [
-      "/images/projects/luckydraw.jpg",
-      "/images/projects/luckydraw.jpg",
-    ],
-    description:
-      "Built an end-to-end Lucky Draw web application using React.js and Supabase, including Admin and User modules. Implemented authentication, token-based participation, and automated winner selection. Developed admin features for managing draws, promotions, ads, and users with secure backend integration.",
   },
 ];

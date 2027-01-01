@@ -43,7 +43,7 @@ export default function Footer() {
 
   return (
     <footer className="flex w-full flex-col items-center gap-20 bg-transparent px-6 py-8 sm:px-14 md:px-20">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 rounded-2xl bg-accent p-8 text-background sm:p-12 md:gap-12 lg:p-20">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 rounded-2xl bg-accent p-5 text-background sm:p-12 md:gap-12 lg:p-20">
         <div className="text-center">
           <span className="inline-block rounded-full bg-background px-3 py-1 text-xs font-semibold uppercase text-accent md:text-sm lg:text-base">
             Get in touch
@@ -51,15 +51,16 @@ export default function Footer() {
         </div>
         <div className="flex flex-col items-center gap-6">
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-6">
-            <div className="flex items-center gap-3 rounded-lg bg-background/10 px-4 py-3 backdrop-blur-sm">
+            <div className="flex max-w-full items-center gap-3 rounded-lg bg-background/10 px-4 py-3 backdrop-blur-sm">
               <MailIcon className="h-5 w-5 flex-shrink-0 sm:h-6 sm:w-6" />
               <a
                 href={`mailto:${siteMetadata.email}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="cursor-pointer text-base font-semibold transition-colors duration-150 hover:text-background/80 sm:text-lg lg:text-xl"
+                className="min-w-0 cursor-pointer text-sm font-semibold transition-colors duration-150 [overflow-wrap:anywhere] hover:text-background/80 sm:text-lg lg:text-xl"
               >
-                {siteMetadata.email}
+                {siteMetadata.email.split("@")[0]}
+                <wbr />@{siteMetadata.email.split("@")[1]}
               </a>
             </div>
             <div className="flex items-center gap-3 rounded-lg bg-background/10 px-4 py-3 backdrop-blur-sm">
