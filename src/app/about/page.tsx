@@ -9,7 +9,7 @@ import { siteMetadata } from "@/data/siteMetaData.mjs";
 export const metadata: Metadata = {
   title: "About Vaishnav V | Web and App Developer",
   description:
-    "Learn more about Vaishnav V, a dedicated Web and App Developer with 5+ years of experience. Discover the journey, skills, and passion that drive me to create innovative and user-friendly web and mobile solutions.",
+    "Learn more about Vaishnav V, a dedicated Web and App Developer with 4+ years of experience. Discover the journey, skills, and passion that drive me to create innovative and user-friendly web and mobile solutions.",
   alternates: {
     canonical: `${siteMetadata.siteUrl}/about`,
   },

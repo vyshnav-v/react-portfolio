@@ -9,7 +9,7 @@ import { siteMetadata } from "@/data/siteMetaData.mjs";
 export const metadata: Metadata = {
   title: "Vaishnav V | Web and App Developer",
   description:
-    "Explore the professional portfolio of Vaishnav V, a skilled Web and App Developer with 5+ years of hands-on experience. Discover innovative projects, expertise in React.js, React Native, Next.js, and a passion for creating seamless web and mobile experiences.",
+    "Explore the professional portfolio of Vaishnav V, a skilled Web and App Developer with 4+ years of hands-on experience. Discover innovative projects, expertise in React.js, React Native, Next.js, and a passion for creating seamless web and mobile experiences.",
   alternates: {
     canonical: siteMetadata.siteUrl,
   },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     url: siteMetadata.siteUrl,
     title: "Vaishnav V - Web and App Developer",
     description:
-      "Dive into the world of web and mobile development with Vaishnav V. Discover a Web and App Developer with 5+ years of expertise, showcasing cutting-edge projects and a commitment to crafting exceptional user interfaces for web and mobile platforms.",
+      "Dive into the world of web and mobile development with Vaishnav V. Discover a Web and App Developer with 4+ years of expertise, showcasing cutting-edge projects and a commitment to crafting exceptional user interfaces for web and mobile platforms.",
     images: [
       {
         url: `${siteMetadata.siteUrl}${siteMetadata.twitterImage}`,
