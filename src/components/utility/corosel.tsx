@@ -36,9 +36,14 @@ const swipePower = (offset: number, velocity: number) => {
 export type CoroselProps = {
   aspectRatio: number;
   images: string[];
+  alt: string;
 };
 
-export default function Corosel({ aspectRatio = 1, images }: CoroselProps) {
+export default function Corosel({
+  aspectRatio = 1,
+  images,
+  alt,
+}: CoroselProps) {
   const [[page, direction], setPage] = useState([0, 0]);
 
   const imageIndex = wrap(0, images.length, page);
@@ -56,6 +61,7 @@ export default function Corosel({ aspectRatio = 1, images }: CoroselProps) {
           className="h-full w-full bg-cover"
           style={{ aspectRatio }}
           src={images[imageIndex]}
+          alt={images.length > 1 ? `${alt} ${imageIndex + 1}` : alt}
           custom={direction}
           variants={variant}
           initial="enter"
@@ -78,31 +84,37 @@ export default function Corosel({ aspectRatio = 1, images }: CoroselProps) {
           }}
         ></motion.img>
       </AnimatePresence>
-      <div className="absolute bottom-0 flex h-12 w-full items-center justify-center gap-2">
-        <button
-          onClick={() => paginate(1)}
-          className="hidden h-4 w-4 lg:inline-block"
-        >
-          <BiSolidLeftArrow className="fill-zinc-700 dark:fill-zinc-400" />
-        </button>
-        {images.map((_, index) => (
-          <span
-            key={index}
-            className={classNames(
-              "h-2 w-2 rounded-full",
-              index === imageIndex
-                ? "bg-accent"
-                : "bg-zinc-700 dark:bg-zinc-400",
-            )}
-          ></span>
-        ))}
-        <button
-          onClick={() => paginate(-1)}
-          className="hidden h-4 w-4 lg:inline-block"
-        >
-          <BiSolidLeftArrow className="rotate-180 fill-zinc-700 dark:fill-zinc-400" />
-        </button>
-      </div>
+      {images.length > 1 && (
+        <div className="absolute bottom-0 flex h-12 w-full items-center justify-center gap-2">
+          <button
+            type="button"
+            aria-label="Previous image"
+            onClick={() => paginate(-1)}
+            className="hidden h-4 w-4 lg:inline-block"
+          >
+            <BiSolidLeftArrow className="fill-zinc-700 dark:fill-zinc-400" />
+          </button>
+          {images.map((_, index) => (
+            <span
+              key={index}
+              className={classNames(
+                "h-2 w-2 rounded-full",
+                index === imageIndex
+                  ? "bg-accent"
+                  : "bg-zinc-700 dark:bg-zinc-400",
+              )}
+            ></span>
+          ))}
+          <button
+            type="button"
+            aria-label="Next image"
+            onClick={() => paginate(1)}
+            className="hidden h-4 w-4 lg:inline-block"
+          >
+            <BiSolidLeftArrow className="rotate-180 fill-zinc-700 dark:fill-zinc-400" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

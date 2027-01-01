@@ -65,7 +65,7 @@ const initialFormValues: ContactFormValues = {
 
 export interface ContactFormProps {
   isSubmitting: boolean;
-  // eslint-disable-next-line
+
   handleSubmit: (values: ContactFormValues) => Promise<void>;
 }
 
@@ -130,7 +130,6 @@ export default function ContactForm({
             </div>
           ))}
           <button
-            aria-label="send email"
             type="submit"
             className="mt-4 w-full rounded-full bg-background px-4 py-3 text-center text-lg font-semibold text-accent transition-colors duration-150 hover:bg-background/90 disabled:cursor-not-allowed disabled:bg-background/80"
             disabled={isSubmitting}

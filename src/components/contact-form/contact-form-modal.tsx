@@ -22,11 +22,18 @@ export default function ContactFormModal({
   setShowModal,
 }: ContactFormModelProps) {
   const [isSendingMail, setIsSendingMail] = useState(false);
+  // Set when the browser blocks the WhatsApp tab, so we can offer a direct link.
+  const [blockedUrl, setBlockedUrl] = useState<string | null>(null);
   const [toastState, setToastState] = useState<MailSentToastState>({
     type: null,
     value: false,
     message: "",
   });
+
+  const closeModal = () => {
+    setBlockedUrl(null);
+    setShowModal(false);
+  };
 
   const handleSubmit = async (values: ContactFormValues) => {
     setIsSendingMail(true);
@@ -55,17 +62,31 @@ Looking forward to hearing from you!`;
       const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
 
       // Open WhatsApp in new tab
-      window.open(whatsappUrl, "_blank");
+      const whatsappWindow = window.open(whatsappUrl, "_blank");
+
+      if (!whatsappWindow) {
+        setBlockedUrl(whatsappUrl);
+        setToastState({
+          type: "warning",
+          value: true,
+          message: "Your browser blocked WhatsApp",
+        });
+        setIsSendingMail(false);
+        return;
+      }
+
+      whatsappWindow.opener = null;
+      setBlockedUrl(null);
 
       setToastState({
         type: "success",
         value: true,
-        message: "Redirecting to WhatsApp...",
+        message: "Press send in WhatsApp to finish",
       });
 
       // Close modal after a short delay
       setTimeout(() => {
-        setShowModal(false);
+        closeModal();
       }, 500);
     } catch {
       setToastState({
@@ -79,11 +100,7 @@ Looking forward to hearing from you!`;
   return (
     <>
       <Transition show={showModal} as={Fragment}>
-        <Dialog
-          as="div"
-          className="z-[999999]"
-          onClose={() => setShowModal(false)}
-        >
+        <Dialog as="div" className="z-[999999]" onClose={closeModal}>
           <Transition.Child
             as={Fragment}
             enter="ease-out duration-300"
@@ -112,16 +129,38 @@ Looking forward to hearing from you!`;
                     <span>Send Message</span>
                   </Dialog.Title>
                   <button
+                    type="button"
+                    aria-label="Close"
                     className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-accent bg-background p-2 text-sm text-accent transition-transform hover:scale-[1.05] hover:bg-background"
-                    onClick={() => setShowModal(false)}
+                    onClick={closeModal}
                   >
                     <XIcon className="h-full w-full text-accent" />
                   </button>
                 </div>
-                <ContactForm
-                  isSubmitting={isSendingMail}
-                  handleSubmit={handleSubmit}
-                />
+                {/* Editing the form makes the prepared link outdated. */}
+                <div onChange={() => setBlockedUrl(null)}>
+                  <ContactForm
+                    isSubmitting={isSendingMail}
+                    handleSubmit={handleSubmit}
+                  />
+                </div>
+                {blockedUrl && (
+                  <p
+                    role="alert"
+                    className="mt-4 text-center font-medium text-background"
+                  >
+                    Your message has not been sent yet.{" "}
+                    <a
+                      href={blockedUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={closeModal}
+                      className="font-bold underline underline-offset-2"
+                    >
+                      Open WhatsApp to send it
+                    </a>
+                  </p>
+                )}
               </Dialog.Panel>
             </Transition.Child>
           </div>

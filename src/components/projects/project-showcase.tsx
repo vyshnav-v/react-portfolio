@@ -59,7 +59,7 @@ export default function ProjectShowcase(props: ProjectShowcaseProps) {
                 width={100}
                 height={100}
                 className="h-auto w-1/2 rounded-lg border border-zinc-300 shadow-lg dark:hidden dark:border-accent/50"
-                alt={`project ${currentImage}`}
+                alt={`${props.projects[currentImage].title} screenshot`}
               />
               {images[currentImage].DARK !== undefined && (
                 <Image
@@ -68,7 +68,7 @@ export default function ProjectShowcase(props: ProjectShowcaseProps) {
                   width={100}
                   height={100}
                   className="hidden h-auto w-1/2 rounded-lg border border-zinc-300 shadow-lg dark:inline-block dark:border-accent/20 dark:shadow-lg dark:shadow-emerald-400/5"
-                  alt={`project ${currentImage}`}
+                  alt={`${props.projects[currentImage].title} screenshot`}
                 />
               )}
             </motion.div>

@@ -7,7 +7,7 @@ import { AnimatePresence } from "framer-motion";
 
 import FadeUp from "@/animation/fade-up";
 import FadeRight from "@/animation/fade-right";
-import heroProfileImg from "@/public/images/heroProfile.png";
+import heroProfileImg from "@/public/images/heroProfile.webp";
 import { siteMetadata } from "@/data/siteMetaData.mjs";
 import DuotoneImage from "./duotone-image";
 
@@ -22,7 +22,7 @@ export default function AboutHero() {
               width={100}
               height={100}
               className="h-auto w-full px-0 xl:px-16"
-              alt="hero image"
+              alt="Portrait of Vaishnav V"
               unoptimized
             />
           </FadeUp>

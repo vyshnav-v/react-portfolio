@@ -7,10 +7,10 @@ export const EDUCATION: ExperienceShowcaseListItemProps[] = [
       name: "Government Engineering College Wayanad",
       href: "#",
     },
-    date: "2015-2019",
+    date: "August 2015 - April 2019",
     location: "Wayanad",
     description:
-      "Electrical and Electronics - APJ Abdul Kalam Technological University (KTU). Relevant courses included Data Structures and Algorithms, Web Design, Cloud Computing, Artificial Neural Network and Database Management.",
+      "Electrical and Electronics Engineering - APJ Abdul Kalam Technological University (KTU). Relevant courses included Data Structures and Algorithms, Web Design, Cloud Computing, Artificial Neural Network and Database Management.",
   },
   {
     title: "Higher Secondary",
