@@ -7,21 +7,15 @@ import { AnimatePresence, motion } from "framer-motion";
 import FadeUp from "@/animation/fade-up";
 
 export default function LandingHero() {
-  const [scrollY, setScrollY] = useState(0);
+  const [progress, setProgress] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
 
-  let progress = 0;
-  const { current: elContainer } = ref;
-
-  if (elContainer) {
-    progress = Math.min(1, scrollY / elContainer.clientHeight);
-  }
-
-  const handleScroll = () => {
-    setScrollY(window.scrollY);
-  };
-
   useEffect(() => {
+    const handleScroll = () => {
+      if (!ref.current) return;
+      setProgress(Math.min(1, window.scrollY / ref.current.clientHeight));
+    };
+
     document.addEventListener("scroll", handleScroll);
 
     return () => document.removeEventListener("scroll", handleScroll);

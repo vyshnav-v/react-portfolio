@@ -33,42 +33,38 @@ async function generateSitemap() {
     <?xml version="1.0" encoding="UTF-8"?>
         <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
             ${allPages
-      .map((page) => {
-        let path = page
-          .replace(".tsx", "")
-          .replace(".ts", "");
+              .map((page) => {
+                let path = page.replace(".tsx", "").replace(".ts", "");
 
-        // Handle App Router paths
-        if (path.startsWith("src/app/")) {
-          path = path
-            .replace("src/app/", "/")
-            .replace("/page", "")
-            .replace("/route", "");
-        }
-        // Handle Pages Router paths
-        else if (path.startsWith("src/pages/")) {
-          path = path
-            .replace("src/pages/", "/")
-            .replace("/index", "");
-        }
+                // Handle App Router paths
+                if (path.startsWith("src/app/")) {
+                  path = path
+                    .replace("src/app/", "/")
+                    .replace("/page", "")
+                    .replace("/route", "");
+                }
+                // Handle Pages Router paths
+                else if (path.startsWith("src/pages/")) {
+                  path = path.replace("src/pages/", "/").replace("/index", "");
+                }
 
-        // exclude dynamic routes
-        if (path.includes("[") || path.includes("]")) {
-          return "";
-        }
+                // exclude dynamic routes
+                if (path.includes("[") || path.includes("]")) {
+                  return "";
+                }
 
-        // Ensure path starts with /
-        if (!path.startsWith("/")) {
-          path = "/" + path;
-        }
+                // Ensure path starts with /
+                if (!path.startsWith("/")) {
+                  path = "/" + path;
+                }
 
-        return `<url>
+                return `<url>
                             <loc>${siteMetadata.siteUrl}${path}</loc>
                         </url>
                     `;
-      })
-      .filter(Boolean)
-      .join("")}
+              })
+              .filter(Boolean)
+              .join("")}
         </urlset>
   `;
 

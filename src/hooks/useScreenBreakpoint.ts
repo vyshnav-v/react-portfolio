@@ -1,19 +1,14 @@
-import { useCallback, useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+const subscribe = (onChange: () => void) => {
+  window.addEventListener("resize", onChange);
+  return () => window.removeEventListener("resize", onChange);
+};
 
 export function useScreenBreakpoint(breakpoint: number) {
-  const [width, setWidth] = useState<boolean>(true);
-
-  const handleResize = useCallback(() => {
-    setWidth(window.innerWidth < breakpoint);
-  }, [breakpoint]);
-
-  useEffect(() => {
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, [handleResize]);
-
-  return width;
+  return useSyncExternalStore(
+    subscribe,
+    () => window.innerWidth < breakpoint,
+    () => true,
+  );
 }

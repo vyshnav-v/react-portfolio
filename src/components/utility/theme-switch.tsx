@@ -1,17 +1,22 @@
 "use client";
 
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import { Dispatch, SetStateAction, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
+
+const emptySubscribe = () => () => {};
 
 export interface ThemeSwitchProps {
   setClose?: Dispatch<SetStateAction<boolean>>;
 }
 
 export default function ThemeSwitch(props: ThemeSwitchProps) {
-  const [mounted, setMounted] = useState(false);
+  // False on the server and during hydration, true afterwards.
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
   const { theme, setTheme, resolvedTheme } = useTheme();
-
-  useEffect(() => setMounted(true), []);
 
   const handleThemeChange = () => {
     if (props.setClose) {
